@@ -440,12 +440,7 @@
 
 
     <script>
-        /* İletişim formu — Cloudflare üzerinde çalışır.
-           FORM_ENDPOINT boşsa e-posta uygulaması hazır mesajla açılır.
-           Mesajların otomatik e-postaya düşmesi için formspree.io'da form açıp
-           adresi buraya yazın: "https://formspree.io/f/XXXXXXXX" */
-        const FORM_ENDPOINT = "";
-        const FORM_EMAIL = "ibrahimyildirimates@gmail.com";
+        /* İletişim formu: mesaj /api/iletisim adresine gider ve büronun e-postasına iletilir. */
         const formEl = document.getElementById('iletisim-formu');
         const durum = document.getElementById('form-durum');
         function bildir(msg, ok) {
@@ -455,23 +450,23 @@
         formEl.addEventListener('submit', async (e) => {
             e.preventDefault();
             const fd = new FormData(formEl);
-            if (fd.get('bot-field')) return;
-            if (FORM_ENDPOINT) {
-                const btn = formEl.querySelector('button[type=submit]');
-                btn.disabled = true; btn.classList.add('opacity-60');
-                try {
-                    const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
-                    if (r.ok) { window.location.href = '/tesekkurler.html'; return; }
-                    throw new Error('http ' + r.status);
-                } catch (err) {
-                    bildir('Mesajınız gönderilemedi. Lütfen 0532 602 12 01 numarasını arayın.', false);
-                    btn.disabled = false; btn.classList.remove('opacity-60');
-                }
-                return;
+            const btn = formEl.querySelector('button[type=submit]');
+            btn.disabled = true; btn.classList.add('opacity-60');
+            try {
+                const r = await fetch('/api/iletisim', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: fd.get('name'), phone: fd.get('phone'), email: fd.get('email'),
+                        message: fd.get('message'), botfield: fd.get('bot-field')
+                    })
+                });
+                if (!r.ok) throw new Error('http ' + r.status);
+                window.location.href = '/tesekkurler.html';
+            } catch (err) {
+                bildir('Mesajınız gönderilemedi. Lütfen 0532 602 12 01 numarasını arayın.', false);
+                btn.disabled = false; btn.classList.remove('opacity-60');
             }
-            const govde = 'Ad Soyad: ' + fd.get('name') + '\nTelefon: ' + fd.get('phone') + '\nE-posta: ' + fd.get('email') + '\n\n' + fd.get('message');
-            window.location.href = 'mailto:' + FORM_EMAIL + '?subject=' + encodeURIComponent('Ateş Hukuk - Yeni İletişim Formu Mesajı') + '&body=' + encodeURIComponent(govde);
-            bildir('E-posta uygulamanız açılıyor. Göndermeyi tamamlamanız yeterli.', true);
         });
     </script>
 

@@ -6,3 +6,5 @@ sync_blog_index.py
 node_modules
 .git
 .github
+src
+package.json
