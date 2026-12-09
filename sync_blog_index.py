@@ -170,6 +170,26 @@ def blog_sayfasi_guncelle(tum_bloglar):
     else:
         print("✅ blog.html zaten güncel.")
 
+# ── sitemap.xml üret ──────────────────────────────────────────────────────────
+
+SITE_URL = "https://www.ateshukukburosu.com"
+SAYFALAR = ["/", "/blog.html", "/videolarimiz.html"]
+
+def sitemap_olustur(tum_bloglar):
+    from datetime import date
+    bugun = date.today().isoformat()
+    satirlar = ['<?xml version="1.0" encoding="UTF-8"?>',
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for yol in SAYFALAR:
+        oncelik = "1.0" if yol == "/" else "0.8"
+        satirlar.append(f"  <url><loc>{SITE_URL}{yol}</loc><lastmod>{bugun}</lastmod><priority>{oncelik}</priority></url>")
+    for slug, meta in tum_bloglar:
+        satirlar.append(f"  <url><loc>{SITE_URL}/blog/{slug}</loc><lastmod>{meta['tarih']}</lastmod><priority>0.6</priority></url>")
+    satirlar.append("</urlset>")
+    with open("sitemap.xml", "w", encoding="utf-8") as f:
+        f.write("\n".join(satirlar) + "\n")
+    print(f"✅ sitemap.xml güncellendi — {len(SAYFALAR) + len(tum_bloglar)} adres.")
+
 # ── Ana akış ─────────────────────────────────────────────────────────────────
 
 def main():
@@ -197,6 +217,7 @@ def main():
 
     index_guncelle(tum_bloglar)
     blog_sayfasi_guncelle(tum_bloglar)
+    sitemap_olustur(tum_bloglar)
 
 if __name__ == "__main__":
     main()

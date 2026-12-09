@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tesekkurler.html
+Disallow: /blog/blog-sablon.html
+
+Sitemap: https://www.ateshukukburosu.com/sitemap.xml

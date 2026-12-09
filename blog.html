@@ -6,24 +6,31 @@
     <title>Hukuki Blog | Ateş Hukuk Bürosu</title>
     <meta name="description" content="Ateş Hukuk Bürosu'nun güncel hukuki makaleleri, Yargıtay kararları ve hukuk haberleri.">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: { 'ates-navy': '#001f3f', 'ates-gold': '#C5A065' },
-                    fontFamily: { 'heading': ['Playfair Display', 'serif'], 'body': ['Montserrat', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
     <style>
         body { font-family: 'Montserrat', sans-serif; }
         h1, h2, h3 { font-family: 'Playfair Display', serif; }
         .blog-card { transition: transform 0.2s, box-shadow 0.2s; }
         .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
     </style>
+    <link rel="canonical" href="https://www.ateshukukburosu.com/blog.html">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ateshukukburosu.com/blog.html">
+    <meta property="og:title" content="Hukuki Blog | Ateş Hukuk Bürosu">
+    <meta property="og:description" content="Ateş Hukuk Bürosu&#x27;nun güncel hukuki makaleleri, Yargıtay kararları ve hukuk haberleri.">
+    <meta property="og:image" content="https://www.ateshukukburosu.com/assets/og-image.jpg">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Ateş Hukuk Bürosu">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hukuki Blog | Ateş Hukuk Bürosu">
+    <meta name="twitter:image" content="https://www.ateshukukburosu.com/assets/og-image.jpg">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://www.ateshukukburosu.com/"},
+      {"@type":"ListItem","position":2,"name":"Hukuki Blog","item":"https://www.ateshukukburosu.com/blog.html"}]}
+    </script>
 </head>
 <body class="bg-gray-50 text-ates-navy">
 
@@ -39,6 +46,7 @@
                 <a href="/#hakkimizda" class="hover:text-ates-gold transition">Biz Kimiz</a>
                 <a href="/#hizmetlerimiz" class="hover:text-ates-gold transition">Hizmetlerimiz</a>
                 <a href="/blog.html" class="text-ates-gold">Hukuki Blog</a>
+                <a href="/videolarimiz.html" class="hover:text-ates-gold transition">Videolarımız</a>
                 <a href="/#ekibimiz" class="hover:text-ates-gold transition">Ekibimiz</a>
                 <a href="/#iletisim" class="bg-ates-gold text-white px-6 py-2 rounded hover:bg-white hover:text-ates-navy transition">İletişim</a>
             </nav>
@@ -54,6 +62,7 @@
                 <a href="/#hakkimizda" class="hover:text-ates-gold transition">Biz Kimiz</a>
                 <a href="/#hizmetlerimiz" class="hover:text-ates-gold transition">Hizmetlerimiz</a>
                 <a href="/blog.html" class="text-ates-gold">Hukuki Blog</a>
+                <a href="/videolarimiz.html" class="hover:text-ates-gold transition">Videolarımız</a>
                 <a href="/#ekibimiz" class="hover:text-ates-gold transition">Ekibimiz</a>
                 <a href="/#iletisim" class="bg-ates-gold text-white px-6 py-3 text-center rounded hover:bg-white hover:text-ates-navy transition">İletişim</a>
             </nav>
@@ -96,6 +105,13 @@
     <section class="py-20">
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="blog-grid">
+                <div class="bg-white blog-card shadow-lg border-t-4 border-ates-navy p-8" data-kategori="Aile Hukuku">
+                    <span class="text-ates-gold text-[10px] font-bold uppercase tracking-widest">Aile Hukuku</span>
+                    <h3 class="text-xl font-bold mt-2 mb-4 text-ates-navy leading-tight">İstanbul Boşanma Avukatı</h3>
+                    <p class="text-gray-500 text-sm mb-6 line-clamp-3 italic">Boşanma davası nasıl açılır? Boşanma sebepleri, nafaka, tazminat, velayet ve mal paylaşımı hakkında detaylı hukuki rehber.</p>
+                    <a href="/blog/bosanma-davasi-nasil-acilir.html" class="text-ates-navy font-bold text-xs uppercase border-b border-ates-gold">Devamı →</a>
+                </div>
+
                 <div class="bg-white blog-card shadow-lg border-t-4 border-ates-navy p-8" data-kategori="Hukuki Blog">
                     <span class="text-ates-gold text-[10px] font-bold uppercase tracking-widest">Hukuki Blog</span>
                     <h3 class="text-xl font-bold mt-2 mb-4 text-ates-navy leading-tight">Tanık Listesinde Yazılı Olmasa Bile Belgedeki İsimler Tanık Olarak Dinlenebilir</h3>
@@ -298,6 +314,7 @@
                     <li><a href="/#hakkimizda" class="hover:text-ates-gold transition">Kurumsal</a></li>
                     <li><a href="/#hizmetlerimiz" class="hover:text-ates-gold transition">Faaliyet Alanları</a></li>
                     <li><a href="/blog.html" class="hover:text-ates-gold transition">Hukuki Blog</a></li>
+                    <li><a href="/videolarimiz.html" class="hover:text-ates-gold transition">Videolarımız</a></li>
                     <li><a href="/#ekibimiz" class="hover:text-ates-gold transition">Kadromuz</a></li>
                     <li><a href="/#iletisim" class="hover:text-ates-gold transition">İletişim</a></li>
                 </ul>
