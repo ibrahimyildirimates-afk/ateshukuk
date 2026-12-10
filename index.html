@@ -90,6 +90,18 @@
 </head>
 <body class="bg-gray-50 text-ates-navy">
 
+    <div id="uyari-cubugu" class="bg-red-600 text-white text-xs md:text-sm" role="alert">
+        <div class="container mx-auto px-6 py-2 flex items-center justify-center gap-3 text-center">
+            <span>⚠️ Büromuz SMS göndermez, borçlu aramaz. "Dosya kapatma ücreti" isteyen dolandırıcılara itibar etmeyin.</span>
+            <a href="#guvenlik-uyarisi" class="underline font-bold whitespace-nowrap">Ayrıntı</a>
+            <button type="button" id="uyari-kapat" aria-label="Uyarıyı kapat" class="font-bold text-lg leading-none px-2">×</button>
+        </div>
+    </div>
+    <script>
+        (function(){var b=document.getElementById('uyari-cubugu');try{if(sessionStorage.getItem('uyariKapali')==='1'){b.style.display='none';}}catch(e){}
+        document.getElementById('uyari-kapat').addEventListener('click',function(){b.style.display='none';try{sessionStorage.setItem('uyariKapali','1');}catch(e){}});})();
+    </script>
+
     <header class="bg-ates-navy text-white py-4 sticky top-0 z-50 shadow-2xl border-b border-ates-gold/30">
         <div class="container mx-auto px-6 flex items-center justify-between">
             <div class="flex flex-col border-l-4 border-ates-gold pl-4">
@@ -207,7 +219,7 @@
         </div>
     </section>
 
-    <section class="bg-red-600 py-10 text-white">
+    <section id="guvenlik-uyarisi" class="bg-red-600 py-10 text-white">
         <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
             <div class="flex items-center gap-6">
                 <div class="bg-white text-red-600 p-4 rounded-full text-2xl">⚠️</div>
