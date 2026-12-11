@@ -32,17 +32,18 @@ export default {
     if (d.botfield) return json({ ok: true }); // bot tuzağı: sessizce kabul et
 
     const ad = temiz(d.name, 100);
-    const tel = temiz(d.phone, 40);
-    const eposta = temiz(d.email, 120);
-    const mesaj = String(d.message ?? "").trim().slice(0, 5000);
-    if (!ad || !tel || !mesaj || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) return json({ ok: false, hata: "eksik" }, 400);
+    const iletisim = temiz(d.contact ?? d.phone ?? d.email, 160);
+    const alan = temiz(d.area, 100);
+    const mesaj = String(d.summary ?? d.message ?? "").trim().slice(0, 5000);
+    if (!ad || !iletisim || !mesaj) return json({ ok: false, hata: "eksik" }, 400);
+    const eposta = (iletisim.match(/[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+/) || [""])[0];
 
-    const konu = `Web Sitesi Mesajı: ${ad}`;
-    const govde = `Ad Soyad: ${ad}\r\nTelefon: ${tel}\r\nE-posta: ${eposta}\r\n\r\nMesaj:\r\n${mesaj}\r\n`;
+    const konu = `Ön Değerlendirme Talebi: ${ad}`;
+    const govde = `Ad Soyad: ${ad}\r\nTelefon / E-posta: ${iletisim}\r\nUyuşmazlık Alanı: ${alan || "-"}\r\n\r\nSüreç Özeti:\r\n${mesaj}\r\n`;
     const ham = [
       `From: Web Sitesi Formu <${FROM}>`,
       `To: ${TO}`,
-      `Reply-To: ${eposta}`,
+      ...(eposta ? [`Reply-To: ${eposta}`] : []),
       `Subject: =?UTF-8?B?${b64(konu)}?=`,
       `Date: ${new Date().toUTCString()}`,
       `Message-ID: <${crypto.randomUUID()}@ateshukukburosu.com>`,

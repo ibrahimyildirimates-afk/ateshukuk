@@ -1,43 +1,49 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mesajınız Alındı | Ateş Hukuk Bürosu</title>
-    <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="/assets/tailwind.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Montserrat', sans-serif; }</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talebiniz Alındı | Ateş Hukuk Bürosu</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#102820" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-<body class="bg-gray-50 text-ates-navy min-h-screen flex flex-col">
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
 
-    <header class="bg-ates-navy text-white py-4 shadow-2xl border-b border-ates-gold/30">
-        <div class="container mx-auto px-6">
-            <a href="/" class="flex flex-col border-l-4 border-ates-gold pl-4 w-fit">
-                <span class="text-2xl font-bold tracking-tighter leading-none uppercase">Ateş Hukuk</span>
-                <span class="text-[10px] tracking-[0.3em] text-ates-gold uppercase mt-1 font-bold">Bürosu • Kuruluş: 1969</span>
-            </a>
-        </div>
-    </header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-name">ATEŞ HUKUK BÜROSU</span>
+        <span class="brand-year">1969</span>
+      </a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="/">Ana Sayfa</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/videolarimiz.html">Videolar</a>
+      </nav>
+    </div>
+  </header>
 
-    <main class="flex-grow flex items-center justify-center py-24 px-6">
-        <div class="text-center max-w-lg">
-            <div class="text-6xl mb-6">✅</div>
-            <h1 class="text-4xl font-bold text-ates-navy mb-4 font-heading">Mesajınız Alındı</h1>
-            <p class="text-gray-600 text-lg mb-8 leading-relaxed">Talebiniz bize ulaştı. En kısa sürede ekibimiz sizinle iletişime geçecektir.</p>
-            <div class="bg-ates-navy text-white p-8 border-l-8 border-ates-gold mb-8">
-                <p class="text-sm text-gray-300 mb-4">Acil durumlar için bizi arayabilirsiniz:</p>
-                <a href="tel:+905326021201" class="text-2xl font-bold text-ates-gold hover:text-white transition">📞 0532 602 12 01</a>
-            </div>
-            <a href="/" class="inline-block bg-ates-navy text-white px-10 py-4 font-bold uppercase tracking-widest text-sm hover:bg-ates-gold transition">
-                ← Ana Sayfaya Dön
-            </a>
-        </div>
-    </main>
+  <main style="flex: 1; display: flex; align-items: center; padding: 88px 0;">
+    <div class="container" style="max-width: 680px;">
+      <p class="eyebrow">ÖN DEĞERLENDİRME TALEBİ</p>
+      <h1 style="font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 20px;">Talebiniz Alındı.</h1>
+      <p class="lead" style="max-width: 540px; margin-bottom: 36px;">
+        Başvurunuz büromuza ulaşmıştır. İnceleme sonrasında en kısa sürede tarafınızla iletişime geçilecektir. Acil durumlar için doğrudan arayabilirsiniz: <a href="tel:+905326021201" style="border-bottom: 1px solid var(--primary);">0532 602 12 01</a>.
+      </p>
+      <a href="/" class="btn-primary">Ana Sayfaya Dön</a>
+    </div>
+  </main>
 
-    <footer class="bg-ates-navy text-white py-6 text-center text-[10px] text-gray-600 uppercase tracking-[0.5em]">
-        © 2026 ATEŞ HUKUK BÜROSU | KURULUŞ: 1969
-    </footer>
+  <footer class="site-footer border-top">
+    <div class="container footer-inner">
+      <span>ATEŞ HUKUK BÜROSU · 1969</span>
+      <span>Yarım Asrı Aşkın Hukuki Tecrübe</span>
+    </div>
+  </footer>
 
 </body>
 </html>
