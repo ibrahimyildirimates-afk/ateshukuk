@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ateş Hukuk Bürosu | 1969</title>
   <meta name="description" content="1969'dan bu yana Ceza, Hukuk ve Kentsel Dönüşüm alanlarında yüksek riskli uyuşmazlıklarda stratejik dava avukatlığı ve danışmanlık. Kartal / İstanbul." />
-  <meta name="keywords" content="avukat, hukuk bürosu, İstanbul avukat, Kartal avukat, ceza avukatı, boşanma avukatı, kentsel dönüşüm avukatı, gayrimenkul avukatı, miras hukuku, arabulucu" />
   <meta name="author" content="Ateş Hukuk Bürosu" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#102820" />
@@ -57,7 +56,6 @@
       "longitude": 29.1866755
     },
     "areaServed": ["İstanbul", "Kartal"],
-    "priceRange": "$$",
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -80,6 +78,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* width/height öznitelikleri eklendiğinde görselin oranının bozulmaması için.
+       Özgüllük düşük tutuldu; .ceza-banner-img için CSS'teki sabit 120px yükseklik korunur. */
+    img { height: auto; }
+    .kvkk-consent { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 12px; }
+    .kvkk-consent input[type="checkbox"] {
+      width: 16px; height: 16px; margin-top: 4px; flex: none;
+      accent-color: var(--primary); cursor: pointer;
+    }
+    .kvkk-consent label { font-size: 0.8rem; color: var(--secondary); line-height: 1.5; cursor: pointer; }
+    .kvkk-consent a, .kvkk-note a { color: var(--primary); border-bottom: 1px solid var(--primary); }
+    .kvkk-note { font-size: 0.75rem; color: var(--secondary); margin-bottom: 22px; }
+  </style>
 </head>
 <body>
 
@@ -121,7 +132,7 @@
         </div>
 
         <div class="hero-media">
-          <img src="/assets/hero-mimari.jpg" alt="Ateş Hukuk Bürosu modern mimari detay" class="hero-photo" />
+          <img src="/assets/hero-mimari.webp" alt="Ateş Hukuk Bürosu modern mimari detay" class="hero-photo" width="1152" height="864" />
         </div>
       </div>
 
@@ -148,7 +159,7 @@
     <section id="ceza" class="section border-top">
       <div class="container split-grid">
         <div class="split-left">
-          <p class="eyebrow">01 / UZMANLIK ALANI</p>
+          <p class="eyebrow">01 / FAALİYET ALANI</p>
           <h2>Ceza Soruşturma ve Kovuşturma Stratejisi.</h2>
           <p class="body-copy">
             İfade aşamasından temyize kadar teknik delil analizi, sonuç ve itibar odaklı savunma temsili.
@@ -174,7 +185,7 @@
             <h3>Ağır Ceza Davaları</h3>
           </div>
           <div class="ceza-banner-wrap">
-            <img src="/assets/ceza-mimari.jpg" alt="Mimari taş cephe detayı" class="ceza-banner-img" loading="lazy" />
+            <img src="/assets/ceza-mimari.jpg" alt="Mimari taş cephe detayı" class="ceza-banner-img" width="1200" height="222" loading="lazy" />
           </div>
         </div>
       </div>
@@ -184,7 +195,7 @@
     <section id="hukuk" class="section border-top">
       <div class="container split-grid">
         <div class="split-left">
-          <p class="eyebrow">02 / UZMANLIK ALANI</p>
+          <p class="eyebrow">02 / FAALİYET ALANI</p>
           <h2>Özel Hukuk ve Mal Varlığı Uyuşmazlıkları.</h2>
           <p class="body-copy">
             Gayrimenkul, yüksek tutarlı mal rejimi tasfiyesi, çekişmeli boşanma, miras paylaşımı ve ticari davalarda gizlilik esaslı süreç yönetimi.
@@ -221,7 +232,7 @@
     <section id="kentsel-donusum" class="section border-top">
       <div class="container split-grid">
         <div class="media-left">
-          <img src="/assets/kentsel-donusum-mimari.jpg" alt="Modern konut mimarisi" class="kentsel-photo" loading="lazy" />
+          <img src="/assets/kentsel-donusum-mimari.jpg" alt="Modern konut mimarisi" class="kentsel-photo" width="1026" height="1078" loading="lazy" />
         </div>
 
         <div class="split-right-content">
@@ -321,6 +332,7 @@
                 <a href="mailto:ibrahimyildirimates@gmail.com">ibrahimyildirimates@gmail.com</a> ·
                 <a href="https://ateshukukburosu.com">ateshukukburosu.com</a>
               </p>
+              <p>Hafta içi 09:00 – 18:00</p>
               <a href="https://maps.app.goo.gl/cdzBs7rjVADHwvUs5" target="_blank" rel="noopener noreferrer" class="map-link">Haritada Konumu Gör →</a>
             </div>
           </div>
@@ -356,6 +368,16 @@
               <textarea id="summary" name="summary" rows="3" required></textarea>
             </div>
 
+            <div class="kvkk-consent">
+              <input id="kvkk-onay" name="kvkk-onay" type="checkbox" value="okundu" required />
+              <label for="kvkk-onay">
+                <a href="/kvkk" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">KVKK Aydınlatma Metni</a>’ni okudum; kişisel verilerimin talebimin değerlendirilmesi amacıyla işleneceği hakkında bilgilendirildim.
+              </label>
+            </div>
+            <p class="kvkk-note">
+              Lütfen süreç özetinde sağlık bilgisi, ceza mahkûmiyeti gibi özel nitelikli kişisel verileri ve gerekli olmayan üçüncü kişi bilgilerini paylaşmayınız.
+            </p>
+
             <p id="form-durum" class="form-status" role="status"></p>
             <button type="submit" class="btn-primary">Talep Oluştur</button>
           </form>
@@ -369,6 +391,7 @@
     <div class="container footer-inner">
       <span>ATEŞ HUKUK BÜROSU · 1969</span>
       <div class="footer-links">
+        <a href="/kvkk">KVKK Aydınlatma Metni</a>
         <span>Yarım Asrı Aşkın Hukuki Tecrübe</span>
       </div>
     </div>

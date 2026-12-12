@@ -3,3 +3,16 @@
 /blog/* / 301
 /videolarimiz.html / 301
 /videolarimiz / 301
+
+/iletisim                    /#iletisim   301
+/iletisim/                   /#iletisim   301
+/iletisim.html               /#iletisim   301
+/hakkimizda                  /            301
+/hakkimizda/                 /            301
+/kvkk-aydinlatma-metni       /kvkk        301
+/kvkk-aydinlatma-metni/      /kvkk        301
+/kvkk-aydinlatma-metni.html  /kvkk        301
+/cerez-politikasi            /kvkk        301
+/cerez-politikasi/           /kvkk        301
+/gizlilik-politikasi         /kvkk        301
+/gizlilik-politikasi/        /kvkk        301
